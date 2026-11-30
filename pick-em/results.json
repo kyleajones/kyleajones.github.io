@@ -1342,5 +1342,85 @@
             "Denver Broncos": 5,
             "Pittsburgh Steelers": 27
         }
+    },
+    "401873087": {
+        "away_team": "New Orleans Saints",
+        "home_team": "Cincinnati Bengals",
+        "scores": {
+            "New Orleans Saints": 9,
+            "Cincinnati Bengals": 19
+        }
+    },
+    "401873088": {
+        "away_team": "New York Giants",
+        "home_team": "Indianapolis Colts",
+        "scores": {
+            "New York Giants": 34,
+            "Indianapolis Colts": 30
+        }
+    },
+    "401873089": {
+        "away_team": "New York Jets",
+        "home_team": "Miami Dolphins",
+        "scores": {
+            "New York Jets": 23,
+            "Miami Dolphins": 12
+        }
+    },
+    "401873084": {
+        "away_team": "Atlanta Falcons",
+        "home_team": "Minnesota Vikings",
+        "scores": {
+            "Atlanta Falcons": 14,
+            "Minnesota Vikings": 28
+        }
+    },
+    "401873090": {
+        "away_team": "Tennessee Titans",
+        "home_team": "Jacksonville Jaguars",
+        "scores": {
+            "Tennessee Titans": 20,
+            "Jacksonville Jaguars": 37
+        }
+    },
+    "401873085": {
+        "away_team": "Baltimore Ravens",
+        "home_team": "Houston Texans",
+        "scores": {
+            "Baltimore Ravens": 23,
+            "Houston Texans": 26
+        }
+    },
+    "401873093": {
+        "away_team": "New England Patriots",
+        "home_team": "Los Angeles Chargers",
+        "scores": {
+            "New England Patriots": 35,
+            "Los Angeles Chargers": 10
+        }
+    },
+    "401873092": {
+        "away_team": "Washington Commanders",
+        "home_team": "Arizona Cardinals",
+        "scores": {
+            "Washington Commanders": 27,
+            "Arizona Cardinals": 17
+        }
+    },
+    "401873091": {
+        "away_team": "Seattle Seahawks",
+        "home_team": "San Francisco 49ers",
+        "scores": {
+            "Seattle Seahawks": 17,
+            "San Francisco 49ers": 20
+        }
+    },
+    "401873086": {
+        "away_team": "Las Vegas Raiders",
+        "home_team": "Cleveland Browns",
+        "scores": {
+            "Las Vegas Raiders": 16,
+            "Cleveland Browns": 13
+        }
     }
 }
