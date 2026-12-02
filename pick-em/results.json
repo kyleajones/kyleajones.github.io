@@ -1422,5 +1422,13 @@
             "Las Vegas Raiders": 16,
             "Cleveland Browns": 13
         }
+    },
+    "401873094": {
+        "away_team": "Carolina Panthers",
+        "home_team": "Tampa Bay Buccaneers",
+        "scores": {
+            "Carolina Panthers": 38,
+            "Tampa Bay Buccaneers": 20
+        }
     }
 }
