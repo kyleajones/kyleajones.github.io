@@ -1430,5 +1430,13 @@
             "Carolina Panthers": 38,
             "Tampa Bay Buccaneers": 20
         }
+    },
+    "401873096": {
+        "away_team": "Kansas City Chiefs",
+        "home_team": "Los Angeles Rams",
+        "scores": {
+            "Kansas City Chiefs": 17,
+            "Los Angeles Rams": 10
+        }
     }
 }
