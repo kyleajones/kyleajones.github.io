@@ -1438,5 +1438,101 @@
             "Kansas City Chiefs": 17,
             "Los Angeles Rams": 10
         }
+    },
+    "401873098": {
+        "away_team": "Detroit Lions",
+        "home_team": "Atlanta Falcons",
+        "scores": {
+            "Detroit Lions": 20,
+            "Atlanta Falcons": 12
+        }
+    },
+    "401873100": {
+        "away_team": "Jacksonville Jaguars",
+        "home_team": "Chicago Bears",
+        "scores": {
+            "Jacksonville Jaguars": 9,
+            "Chicago Bears": 27
+        }
+    },
+    "401873097": {
+        "away_team": "Cincinnati Bengals",
+        "home_team": "Cleveland Browns",
+        "scores": {
+            "Cincinnati Bengals": 10,
+            "Cleveland Browns": 27
+        }
+    },
+    "401873102": {
+        "away_team": "Washington Commanders",
+        "home_team": "Tennessee Titans",
+        "scores": {
+            "Washington Commanders": 20,
+            "Tennessee Titans": 27
+        }
+    },
+    "401873099": {
+        "away_team": "Green Bay Packers",
+        "home_team": "New Orleans Saints",
+        "scores": {
+            "Green Bay Packers": 33,
+            "New Orleans Saints": 20
+        }
+    },
+    "401873095": {
+        "away_team": "San Francisco 49ers",
+        "home_team": "New York Giants",
+        "scores": {
+            "San Francisco 49ers": 33,
+            "New York Giants": 23
+        }
+    },
+    "401873101": {
+        "away_team": "Los Angeles Chargers",
+        "home_team": "Tampa Bay Buccaneers",
+        "scores": {
+            "Los Angeles Chargers": 12,
+            "Tampa Bay Buccaneers": 20
+        }
+    },
+    "401873103": {
+        "away_team": "Miami Dolphins",
+        "home_team": "Denver Broncos",
+        "scores": {
+            "Miami Dolphins": 10,
+            "Denver Broncos": 41
+        }
+    },
+    "401873104": {
+        "away_team": "Philadelphia Eagles",
+        "home_team": "Arizona Cardinals",
+        "scores": {
+            "Philadelphia Eagles": 38,
+            "Arizona Cardinals": 39
+        }
+    },
+    "401873106": {
+        "away_team": "Carolina Panthers",
+        "home_team": "Minnesota Vikings",
+        "scores": {
+            "Carolina Panthers": 17,
+            "Minnesota Vikings": 30
+        }
+    },
+    "401873105": {
+        "away_team": "Buffalo Bills",
+        "home_team": "New England Patriots",
+        "scores": {
+            "Buffalo Bills": 24,
+            "New England Patriots": 26
+        }
+    },
+    "401873107": {
+        "away_team": "Houston Texans",
+        "home_team": "Pittsburgh Steelers",
+        "scores": {
+            "Houston Texans": 10,
+            "Pittsburgh Steelers": 13
+        }
     }
 }
