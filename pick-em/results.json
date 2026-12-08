@@ -1534,5 +1534,13 @@
             "Houston Texans": 10,
             "Pittsburgh Steelers": 13
         }
+    },
+    "401873108": {
+        "away_team": "Dallas Cowboys",
+        "home_team": "Seattle Seahawks",
+        "scores": {
+            "Dallas Cowboys": 10,
+            "Seattle Seahawks": 36
+        }
     }
 }
