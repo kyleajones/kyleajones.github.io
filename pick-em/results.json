@@ -1542,5 +1542,13 @@
             "Dallas Cowboys": 10,
             "Seattle Seahawks": 36
         }
+    },
+    "401873109": {
+        "away_team": "Minnesota Vikings",
+        "home_team": "New England Patriots",
+        "scores": {
+            "Minnesota Vikings": 10,
+            "New England Patriots": 9
+        }
     }
 }
