@@ -1550,5 +1550,77 @@
             "Minnesota Vikings": 10,
             "New England Patriots": 9
         }
+    },
+    "401873119": {
+        "away_team": "Kansas City Chiefs",
+        "home_team": "Cincinnati Bengals",
+        "scores": {
+            "Kansas City Chiefs": 20,
+            "Cincinnati Bengals": 30
+        }
+    },
+    "401873110": {
+        "away_team": "Atlanta Falcons",
+        "home_team": "Cleveland Browns",
+        "scores": {
+            "Atlanta Falcons": 13,
+            "Cleveland Browns": 27
+        }
+    },
+    "401873117": {
+        "away_team": "Tennessee Titans",
+        "home_team": "Detroit Lions",
+        "scores": {
+            "Tennessee Titans": 24,
+            "Detroit Lions": 31
+        }
+    },
+    "401873111": {
+        "away_team": "Chicago Bears",
+        "home_team": "Miami Dolphins",
+        "scores": {
+            "Chicago Bears": 29,
+            "Miami Dolphins": 23
+        }
+    },
+    "401873112": {
+        "away_team": "Denver Broncos",
+        "home_team": "New York Jets",
+        "scores": {
+            "Denver Broncos": 24,
+            "New York Jets": 22
+        }
+    },
+    "401873114": {
+        "away_team": "Indianapolis Colts",
+        "home_team": "Philadelphia Eagles",
+        "scores": {
+            "Indianapolis Colts": 27,
+            "Philadelphia Eagles": 0
+        }
+    },
+    "401873113": {
+        "away_team": "Houston Texans",
+        "home_team": "Washington Commanders",
+        "scores": {
+            "Houston Texans": 19,
+            "Washington Commanders": 22
+        }
+    },
+    "401873115": {
+        "away_team": "New Orleans Saints",
+        "home_team": "Carolina Panthers",
+        "scores": {
+            "New Orleans Saints": 35,
+            "Carolina Panthers": 52
+        }
+    },
+    "401873116": {
+        "away_team": "Tampa Bay Buccaneers",
+        "home_team": "Baltimore Ravens",
+        "scores": {
+            "Tampa Bay Buccaneers": 33,
+            "Baltimore Ravens": 32
+        }
     }
 }
