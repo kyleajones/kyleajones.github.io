@@ -1622,5 +1622,37 @@
             "Tampa Bay Buccaneers": 33,
             "Baltimore Ravens": 32
         }
+    },
+    "401873118": {
+        "away_team": "Los Angeles Chargers",
+        "home_team": "Las Vegas Raiders",
+        "scores": {
+            "Los Angeles Chargers": 41,
+            "Las Vegas Raiders": 18
+        }
+    },
+    "401873120": {
+        "away_team": "Los Angeles Rams",
+        "home_team": "San Francisco 49ers",
+        "scores": {
+            "Los Angeles Rams": 12,
+            "San Francisco 49ers": 27
+        }
+    },
+    "401873121": {
+        "away_team": "New York Giants",
+        "home_team": "Seattle Seahawks",
+        "scores": {
+            "New York Giants": 10,
+            "Seattle Seahawks": 38
+        }
+    },
+    "401873122": {
+        "away_team": "Buffalo Bills",
+        "home_team": "Green Bay Packers",
+        "scores": {
+            "Buffalo Bills": 40,
+            "Green Bay Packers": 37
+        }
     }
 }
