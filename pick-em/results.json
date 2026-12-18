@@ -1662,5 +1662,13 @@
             "Pittsburgh Steelers": 9,
             "Jacksonville Jaguars": 27
         }
+    },
+    "401873124": {
+        "away_team": "San Francisco 49ers",
+        "home_team": "Los Angeles Chargers",
+        "scores": {
+            "San Francisco 49ers": 31,
+            "Los Angeles Chargers": 21
+        }
     }
 }
