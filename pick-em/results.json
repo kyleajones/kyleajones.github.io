@@ -1670,5 +1670,21 @@
             "San Francisco 49ers": 31,
             "Los Angeles Chargers": 21
         }
+    },
+    "401873125": {
+        "away_team": "Seattle Seahawks",
+        "home_team": "Philadelphia Eagles",
+        "scores": {
+            "Seattle Seahawks": 25,
+            "Philadelphia Eagles": 17
+        }
+    },
+    "401873126": {
+        "away_team": "Chicago Bears",
+        "home_team": "Buffalo Bills",
+        "scores": {
+            "Chicago Bears": 28,
+            "Buffalo Bills": 34
+        }
     }
 }
