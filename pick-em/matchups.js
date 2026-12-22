@@ -67,6 +67,18 @@ function updatePickCount() {
     }
 }
 
+function updateLockIndicator() {
+    const indicator = document.getElementById('pick-lock-indicator');
+    const lockSelect = document.getElementById('lock-select');
+    if (!indicator) return;
+
+    const hasLock = Boolean(lockSelect && lockSelect.value);
+    indicator.classList.toggle('is-active', hasLock);
+    const label = hasLock ? 'Lock of the Week selected' : 'No lock selected';
+    indicator.setAttribute('aria-label', label);
+    indicator.setAttribute('title', label);
+}
+
 // Once the cap is reached, disable any not-yet-selected, not-already-locked
 // radio inputs so a player can't rack up more than MAX_PICKS scored picks.
 // This is a UX nicety only — the real enforcement is in firestore.rules,
@@ -122,6 +134,7 @@ function rebuildLockOptions() {
 
     const stillValid = Array.from(lockSelect.options).some(opt => opt.value === previousValue);
     lockSelect.value = stillValid ? previousValue : '';
+    updateLockIndicator();
 }
 
 // auth.js dispatches this on every auth state change, before prefilling, so
@@ -142,6 +155,7 @@ document.addEventListener('picks:reset', () => {
         lockSelect.value = '';
         lockSelect.disabled = false;
     }
+    updateLockIndicator();
 });
 
 // auth.js dispatches this once it has both a logged-in user and confirmation
@@ -189,11 +203,18 @@ document.addEventListener('picks:prefill', (event) => {
         lockSelect.value = '';
         lockSelect.disabled = false;
     }
+    updateLockIndicator();
 });
 
 document.addEventListener('DOMContentLoaded', () => {
     updatePickCount();
+    updateLockIndicator();
     initHowToPlayModal();
+
+    const lockSelect = document.getElementById('lock-select');
+    if (lockSelect) {
+        lockSelect.addEventListener('change', updateLockIndicator);
+    }
 
     // The logo/color maps are fetched alongside matchups.json and awaited
     // together, so the render below can never start before they've settled.

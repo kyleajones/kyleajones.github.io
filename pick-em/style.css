@@ -575,6 +575,30 @@ button {
     transition: width 0.2s ease-out;
 }
 
+.pick-lock-indicator {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--color-text-muted);
+    opacity: 0.45;
+    transition: color 0.2s ease-out, opacity 0.2s ease-out, filter 0.2s ease-out;
+}
+
+.pick-lock-indicator svg {
+    display: block;
+}
+
+.pick-lock-indicator.is-active {
+    color: var(--color-ou-gold);
+    opacity: 1;
+    filter: drop-shadow(0 0 4px rgba(255, 215, 0, 0.55));
+}
+
+.pick-lock-indicator.is-active .lock-body {
+    fill: currentColor;
+}
+
 /* Modal Overlay */
 .modal-overlay {
     display: none;
