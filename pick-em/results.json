@@ -1782,5 +1782,13 @@
             "Detroit Lions": 27,
             "Minnesota Vikings": 24
         }
+    },
+    "401873139": {
+        "away_team": "New England Patriots",
+        "home_team": "Kansas City Chiefs",
+        "scores": {
+            "New England Patriots": 23,
+            "Kansas City Chiefs": 20
+        }
     }
 }
