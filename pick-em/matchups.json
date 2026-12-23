@@ -1,130 +1,130 @@
 [
     {
-        "id": "401873124",
-        "away": "San Francisco 49ers",
-        "home": "Los Angeles Chargers",
-        "spread": "-10.5",
-        "over_under": "50.5",
-        "commence_time": "2026-12-18T01:15Z"
-    },
-    {
-        "id": "401873125",
-        "away": "Seattle Seahawks",
+        "id": "401873140",
+        "away": "Houston Texans",
         "home": "Philadelphia Eagles",
-        "spread": "-11.5",
-        "over_under": "39.5",
-        "commence_time": "2026-12-19T22:00Z"
-    },
-    {
-        "id": "401873126",
-        "away": "Chicago Bears",
-        "home": "Buffalo Bills",
-        "spread": "+3",
-        "over_under": "56.5",
-        "commence_time": "2026-12-20T01:20Z"
-    },
-    {
-        "id": "401873133",
-        "away": "Miami Dolphins",
-        "home": "Green Bay Packers",
-        "spread": "+13.5",
-        "over_under": "42.5",
-        "commence_time": "2026-12-20T18:00Z"
-    },
-    {
-        "id": "401873131",
-        "away": "Indianapolis Colts",
-        "home": "Tennessee Titans",
-        "spread": "+1.5",
-        "over_under": "47.5",
-        "commence_time": "2026-12-20T18:00Z"
-    },
-    {
-        "id": "401873130",
-        "away": "Cleveland Browns",
-        "home": "New York Giants",
-        "spread": "+3",
-        "over_under": "41.5",
-        "commence_time": "2026-12-20T18:00Z"
-    },
-    {
-        "id": "401873128",
-        "away": "Baltimore Ravens",
-        "home": "Pittsburgh Steelers",
-        "spread": "+2.5",
-        "over_under": "39.5",
-        "commence_time": "2026-12-20T18:00Z"
-    },
-    {
-        "id": "401873134",
-        "away": "New Orleans Saints",
-        "home": "Tampa Bay Buccaneers",
-        "spread": "+6.5",
-        "over_under": "42.5",
-        "commence_time": "2026-12-20T18:00Z"
-    },
-    {
-        "id": "401873127",
-        "away": "Atlanta Falcons",
-        "home": "Washington Commanders",
-        "spread": "+5.5",
-        "over_under": "41.5",
-        "commence_time": "2026-12-20T18:00Z"
-    },
-    {
-        "id": "401873129",
-        "away": "Cincinnati Bengals",
-        "home": "Carolina Panthers",
-        "spread": "-3.5",
-        "over_under": "55.5",
-        "commence_time": "2026-12-20T18:00Z"
-    },
-    {
-        "id": "401873132",
-        "away": "Jacksonville Jaguars",
-        "home": "Houston Texans",
-        "spread": "+3",
-        "over_under": "42.5",
-        "commence_time": "2026-12-20T18:00Z"
-    },
-    {
-        "id": "401873135",
-        "away": "New York Jets",
-        "home": "Arizona Cardinals",
-        "spread": "-4.5",
-        "over_under": "43.5",
-        "commence_time": "2026-12-20T21:05Z"
-    },
-    {
-        "id": "401873137",
-        "away": "Denver Broncos",
-        "home": "Las Vegas Raiders",
         "spread": "-7",
-        "over_under": "45.5",
-        "commence_time": "2026-12-20T21:25Z"
+        "over_under": "36.5",
+        "commence_time": "2026-12-25T01:15Z"
     },
     {
-        "id": "401873136",
-        "away": "Dallas Cowboys",
-        "home": "Los Angeles Rams",
+        "id": "401873141",
+        "away": "Green Bay Packers",
+        "home": "Chicago Bears",
         "spread": "+3.5",
-        "over_under": "51.5",
-        "commence_time": "2026-12-20T21:25Z"
+        "over_under": "47.5",
+        "commence_time": "2026-12-25T18:00Z"
     },
     {
-        "id": "401873138",
-        "away": "Detroit Lions",
+        "id": "401873142",
+        "away": "Buffalo Bills",
+        "home": "Denver Broncos",
+        "spread": "-3",
+        "over_under": "52.5",
+        "commence_time": "2026-12-25T21:30Z"
+    },
+    {
+        "id": "401873143",
+        "away": "Los Angeles Rams",
+        "home": "Seattle Seahawks",
+        "spread": "+3.5",
+        "over_under": "40.5",
+        "commence_time": "2026-12-26T01:15Z"
+    },
+    {
+        "id": "401873145",
+        "away": "Cincinnati Bengals",
+        "home": "Indianapolis Colts",
+        "spread": "-7",
+        "over_under": "53.5",
+        "commence_time": "2026-12-26T21:30Z"
+    },
+    {
+        "id": "401873147",
+        "away": "Washington Commanders",
         "home": "Minnesota Vikings",
-        "spread": "+4.5",
-        "over_under": "45.5",
-        "commence_time": "2026-12-21T01:20Z"
+        "spread": "+7",
+        "over_under": "42.5",
+        "commence_time": "2026-12-27T01:00Z"
     },
     {
-        "id": "401873139",
+        "id": "401873146",
+        "away": "Tampa Bay Buccaneers",
+        "home": "Atlanta Falcons",
+        "spread": "-3",
+        "over_under": "42.5",
+        "commence_time": "2026-12-27T18:00Z"
+    },
+    {
+        "id": "401873150",
+        "away": "Los Angeles Chargers",
+        "home": "Miami Dolphins",
+        "spread": "-4.5",
+        "over_under": "41.5",
+        "commence_time": "2026-12-27T18:00Z"
+    },
+    {
+        "id": "401873148",
+        "away": "Arizona Cardinals",
+        "home": "New Orleans Saints",
+        "spread": "+6",
+        "over_under": "44.5",
+        "commence_time": "2026-12-27T18:00Z"
+    },
+    {
+        "id": "401873151",
         "away": "New England Patriots",
+        "home": "New York Jets",
+        "spread": "+1.5",
+        "over_under": "40.5",
+        "commence_time": "2026-12-27T18:00Z"
+    },
+    {
+        "id": "401873144",
+        "away": "Carolina Panthers",
+        "home": "Pittsburgh Steelers",
+        "spread": "-3",
+        "over_under": "43.5",
+        "commence_time": "2026-12-27T18:00Z"
+    },
+    {
+        "id": "401873149",
+        "away": "Cleveland Browns",
+        "home": "Baltimore Ravens",
+        "spread": "+3",
+        "over_under": "40.5",
+        "commence_time": "2026-12-27T18:00Z"
+    },
+    {
+        "id": "401873152",
+        "away": "Tennessee Titans",
+        "home": "Las Vegas Raiders",
+        "spread": "+2.5",
+        "over_under": "51.5",
+        "commence_time": "2026-12-27T21:05Z"
+    },
+    {
+        "id": "401873153",
+        "away": "San Francisco 49ers",
         "home": "Kansas City Chiefs",
-        "spread": "+10.5",
-        "over_under": "37.5",
-        "commence_time": "2026-12-22T01:15Z"
+        "spread": "-3",
+        "over_under": "46.5",
+        "commence_time": "2026-12-27T21:25Z"
+    },
+    {
+        "id": "401873154",
+        "away": "Jacksonville Jaguars",
+        "home": "Dallas Cowboys",
+        "spread": "-3.5",
+        "over_under": "54.5",
+        "commence_time": "2026-12-28T01:20Z"
+    },
+    {
+        "id": "401873155",
+        "away": "New York Giants",
+        "home": "Detroit Lions",
+        "spread": "+5.5",
+        "over_under": "50.5",
+        "commence_time": "2026-12-29T01:15Z"
     }
 ]
