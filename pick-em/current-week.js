@@ -34,15 +34,58 @@ async function fetchEspnLiveScores(week, seasonType, year) {
 
         const awayTeam = away.team.displayName;
         const homeTeam = home.team.displayName;
+        const statusDetail = competition.status?.type?.shortDetail || competition.status?.type?.detail || '';
         games[event.id] = {
             away_team: awayTeam,
             home_team: homeTeam,
             scores: { [awayTeam]: Number(away.score), [homeTeam]: Number(home.score) },
             completed: statusType.completed,
+            status_detail: statusDetail,
         };
     }
     return games;
 }
+
+const TEAM_ABBR = {
+    'Arizona Cardinals': 'ARI',
+    'Atlanta Falcons': 'ATL',
+    'Baltimore Ravens': 'BAL',
+    'Buffalo Bills': 'BUF',
+    'Carolina Panthers': 'CAR',
+    'Chicago Bears': 'CHI',
+    'Cincinnati Bengals': 'CIN',
+    'Cleveland Browns': 'CLE',
+    'Dallas Cowboys': 'DAL',
+    'Denver Broncos': 'DEN',
+    'Detroit Lions': 'DET',
+    'Green Bay Packers': 'GB',
+    'Houston Texans': 'HOU',
+    'Indianapolis Colts': 'IND',
+    'Jacksonville Jaguars': 'JAX',
+    'Kansas City Chiefs': 'KC',
+    'Las Vegas Raiders': 'LV',
+    'Los Angeles Chargers': 'LAC',
+    'Los Angeles Rams': 'LAR',
+    'Miami Dolphins': 'MIA',
+    'Minnesota Vikings': 'MIN',
+    'New England Patriots': 'NE',
+    'New Orleans Saints': 'NO',
+    'New York Giants': 'NYG',
+    'New York Jets': 'NYJ',
+    'Philadelphia Eagles': 'PHI',
+    'Pittsburgh Steelers': 'PIT',
+    'San Francisco 49ers': 'SF',
+    'Seattle Seahawks': 'SEA',
+    'Tampa Bay Buccaneers': 'TB',
+    'Tennessee Titans': 'TEN',
+    'Washington Commanders': 'WSH',
+};
+
+function teamAbbr(fullName) {
+    return TEAM_ABBR[fullName] || teamName(fullName).slice(0, 3).toUpperCase();
+}
+
+let logoMap = {};
 
 function toDate(value) {
     return value?.toDate ? value.toDate() : new Date(value);
@@ -54,7 +97,7 @@ function isStarted(commenceTime) {
 
 function formatCommence(commenceTime) {
     return toDate(commenceTime).toLocaleString('en-US', {
-        weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'
+        weekday: 'short', hour: 'numeric', minute: '2-digit'
     });
 }
 
@@ -126,6 +169,64 @@ async function liveTick() {
     if (!weekHasLiveGame(games)) stopLiveRefresh();
 }
 
+function formatClockDetail(detail) {
+    if (!detail) return 'In Progress';
+    const match = detail.match(/^(.+?)\s*-\s*(.+)$/);
+    if (match) return `${match[2]} • ${match[1]}`;
+    return detail;
+}
+
+function formatSpreadLabel(game) {
+    const awayLine = game.awayLine;
+    const homeLine = game.homeLine;
+    if (awayLine === 'PK' || homeLine === 'PK') return 'PK';
+
+    const awayNum = parseFloat(awayLine);
+    const homeNum = parseFloat(homeLine);
+    if (Number.isFinite(awayNum) && awayNum < 0) return `${teamAbbr(game.away)} ${awayLine}`;
+    if (Number.isFinite(homeNum) && homeNum < 0) return `${teamAbbr(game.home)} ${homeLine}`;
+    if (Number.isFinite(awayNum)) return `${teamAbbr(game.away)} ${awayLine}`;
+    return '';
+}
+
+function getCoveredLabel(game, result) {
+    if (!game.awayLine || game.awayLine === 'N/A') return '';
+    const outcome = gradePick(`${game.away}|${game.awayLine}`, 'Spread', result);
+    if (outcome === 'WIN') return `${teamAbbr(game.away)} Covered`;
+    if (outcome === 'LOSS') return `${teamAbbr(game.home)} Covered`;
+    if (outcome === 'PUSH') return 'Push';
+    return '';
+}
+
+function renderTeamRow(fullName, score, isLeader, isTrailing, hasScore, isLive) {
+    const logoUrl = logoMap[fullName];
+    const logoHtml = logoUrl
+        ? `<img class="sb-team-logo" src="${escapeHtml(logoUrl)}" alt="" loading="lazy">`
+        : '';
+
+    const nameClass = isTrailing ? 'sb-team-name sb-muted' : 'sb-team-name';
+    let scoreClass = 'sb-score sb-muted';
+    if (hasScore) {
+        if (isLive && isLeader) {
+            scoreClass = 'sb-score sb-score-live';
+        } else if (isTrailing) {
+            scoreClass = 'sb-score sb-muted';
+        } else {
+            scoreClass = 'sb-score';
+        }
+    }
+
+    return `
+        <div class="sb-team-row">
+            <div class="sb-team-info">
+                ${logoHtml}
+                <span class="${nameClass}">${escapeHtml(teamName(fullName))}</span>
+            </div>
+            <span class="${scoreClass}">${hasScore ? score : '—'}</span>
+        </div>
+    `;
+}
+
 function renderBanner(games) {
     const bannerContainer = document.getElementById('week-banner');
     if (games.length === 0) {
@@ -136,22 +237,69 @@ function renderBanner(games) {
     let html = '<div class="week-banner">';
     games.forEach((game) => {
         const result = resultsData[game.id];
-        let scoreHtml;
-        if (result) {
-            const awayScore = result.scores?.[result.away_team];
-            const homeScore = result.scores?.[result.home_team];
-            const isLive = result.completed === false;
-            scoreHtml = `<span class="banner-score${isLive ? ' banner-score-live' : ''}">${awayScore} - ${homeScore}${isLive ? ' <span class="live-dot" title="Live">LIVE</span>' : ''}</span>`;
-        } else if (isStarted(game.commenceTime)) {
-            scoreHtml = `<span class="banner-pending">In Progress</span>`;
+        const hasScore = Boolean(result && result.scores?.[result.away_team] !== undefined && result.scores?.[result.home_team] !== undefined);
+        const awayScore = hasScore ? result.scores[result.away_team] : null;
+        const homeScore = hasScore ? result.scores[result.home_team] : null;
+        const isLive = hasScore && result.completed === false;
+        const isFinal = hasScore && result.completed !== false;
+        const isPendingLive = !hasScore && isStarted(game.commenceTime);
+
+        const awayLeads = hasScore && awayScore > homeScore;
+        const homeLeads = hasScore && homeScore > awayScore;
+
+        let headerHtml;
+        if (isLive) {
+            const clock = formatClockDetail(result.status_detail);
+            headerHtml = `
+                <span class="sb-live-badge"><span class="sb-live-dot"></span>LIVE</span>
+                <span class="sb-status-text sb-status-clock">${escapeHtml(clock)}</span>
+            `;
+        } else if (isFinal) {
+            const covered = getCoveredLabel(game, result);
+            const coveredHtml = covered
+                ? `<span class="sb-covered${covered === 'Push' ? ' sb-covered-push' : ''}">${escapeHtml(covered)}</span>`
+                : '';
+            headerHtml = `
+                <span class="sb-status-final">Final</span>
+                ${coveredHtml}
+            `;
+        } else if (isPendingLive) {
+            headerHtml = `
+                <span class="sb-live-badge"><span class="sb-live-dot"></span>LIVE</span>
+                <span class="sb-status-text">In Progress</span>
+            `;
         } else {
-            scoreHtml = `<span class="banner-kickoff">${escapeHtml(formatCommence(game.commenceTime))}</span>`;
+            headerHtml = `
+                <span class="sb-status-text">${escapeHtml(formatCommence(game.commenceTime))}</span>
+                <span class="sb-status-text">Upcoming</span>
+            `;
         }
 
+        const spreadLabel = formatSpreadLabel(game);
+        const hasOU = game.overUnder && game.overUnder !== 'N/A';
+        let footerHtml = '';
+        if (spreadLabel || hasOU) {
+            const total = hasScore ? awayScore + homeScore : null;
+            const ouHtml = hasOU
+                ? `O/U ${escapeHtml(game.overUnder)}${total !== null ? ` <span class="sb-total-val">(${total})</span>` : ''}`
+                : '';
+            footerHtml = `
+                <div class="sb-footer">
+                    <span>${escapeHtml(spreadLabel)}</span>
+                    <span>${ouHtml}</span>
+                </div>
+            `;
+        }
+
+        const cardClass = (isLive || isPendingLive) ? 'banner-game sb-card-live' : 'banner-game';
         html += `
-            <div class="banner-game">
-                <div class="banner-teams">${escapeHtml(teamName(game.away))} @ ${escapeHtml(teamName(game.home))}</div>
-                ${scoreHtml}
+            <div class="${cardClass}">
+                <div class="sb-header">${headerHtml}</div>
+                <div class="sb-body">
+                    ${renderTeamRow(game.away, awayScore, awayLeads, homeLeads, hasScore, isLive)}
+                    ${renderTeamRow(game.home, homeScore, homeLeads, awayLeads, hasScore, isLive)}
+                </div>
+                ${footerHtml}
             </div>
         `;
     });
@@ -356,12 +504,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 
     try {
-        const [currentWeekRes, resultsRes] = await Promise.all([
+        const [currentWeekRes, resultsRes, logosRes] = await Promise.all([
             fetch('current_week.json'),
             fetch('results.json').catch(() => ({ ok: false })),
+            fetch('logos.json').catch(() => ({ ok: false })),
         ]);
         currentWeekInfo = await currentWeekRes.json();
         resultsData = resultsRes.ok ? await resultsRes.json() : {};
+        logoMap = logosRes.ok ? await logosRes.json() : {};
     } catch (error) {
         console.error('Error loading current week info: ', error);
         document.getElementById('week-banner').innerHTML = `<div style="text-align: center; color: var(--color-loss); padding: 40px;">Unable to load this week's games.</div>`;

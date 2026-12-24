@@ -886,67 +886,172 @@ button {
     font-size: 0.95em;
 }
 
-/* Current Week: score banner */
+/* Current Week: score banner (Option D mini-scoreboards) */
 .week-banner {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 12px;
     margin-bottom: var(--space-5);
 }
 
 .banner-game {
+    display: flex;
+    flex-direction: column;
     background: var(--color-bg-card);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
-    padding: 10px;
-    text-align: center;
+    overflow: hidden;
+    text-align: left;
 }
 
-.banner-teams {
-    font-weight: 600;
-    font-size: 0.9em;
-    color: var(--color-text-main);
-    margin-bottom: 4px;
+.banner-game.sb-card-live {
+    border-color: rgba(255, 106, 61, 0.55);
+    box-shadow: 0 0 0 1px rgba(255, 106, 61, 0.12), var(--shadow-md);
 }
 
-.banner-score {
-    font-weight: bold;
-    font-size: 1.1em;
-    color: var(--color-text-main);
+.sb-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 10px;
+    background: var(--color-bg-elevated);
+    border-bottom: 1px solid var(--color-border);
+    font-size: 0.72em;
+    min-height: 18px;
 }
 
-.banner-pending {
-    color: var(--color-accent);
-    font-weight: bold;
-    font-size: 0.85em;
-}
-
-.banner-score-live {
-    color: var(--color-accent);
-}
-
-.live-dot {
-    display: inline-block;
-    margin-left: 4px;
-    padding: 1px 5px;
+.sb-live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 1px 6px;
     border-radius: var(--radius-sm);
     background: var(--color-accent);
     color: #ffffff;
-    font-size: 0.65em;
-    font-weight: bold;
-    letter-spacing: 0.5px;
-    vertical-align: middle;
+    font-size: 0.9em;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+}
+
+.sb-live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ffffff;
     animation: live-pulse 1.5s ease-in-out infinite;
 }
 
 @keyframes live-pulse {
     0%, 100% { opacity: 1; }
-    50% { opacity: 0.55; }
+    50% { opacity: 0.45; }
 }
 
-.banner-kickoff {
+.sb-status-text {
     color: var(--color-text-muted);
-    font-size: 0.8em;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.sb-status-clock {
+    color: var(--color-text-main);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.sb-status-final {
+    color: var(--color-text-muted);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.sb-covered {
+    color: var(--color-win);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.sb-covered-push {
+    color: var(--color-tie);
+}
+
+.sb-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 9px 10px;
+    flex: 1;
+}
+
+.sb-team-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.sb-team-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.sb-team-logo {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.sb-team-name {
+    font-size: 0.9em;
+    font-weight: 700;
+    color: var(--color-text-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sb-team-name.sb-muted {
+    font-weight: 500;
+    color: var(--color-text-muted);
+}
+
+.sb-score {
+    font-size: 1.1em;
+    font-weight: 800;
+    color: var(--color-text-main);
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+}
+
+.sb-score.sb-muted {
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+
+.sb-score.sb-score-live {
+    color: var(--color-accent);
+}
+
+.sb-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 10px;
+    background: #11161d;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: 0.72em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.sb-total-val {
+    color: var(--color-text-main);
 }
 
 /* Current Week: player picks table */
