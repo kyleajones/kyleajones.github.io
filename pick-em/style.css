@@ -958,7 +958,10 @@ button {
 
 .picks-table {
     width: 100%;
-    border-collapse: collapse;
+    /* separate + 0 spacing keeps borders attached to sticky cells when
+       scrolling sideways; collapse drops/scrolls them in most browsers. */
+    border-collapse: separate;
+    border-spacing: 0;
     background: var(--color-bg-card);
 }
 
@@ -968,6 +971,15 @@ button {
     border-bottom: 1px solid var(--color-border);
     text-align: center;
     white-space: nowrap;
+}
+
+.picks-table th:not(:last-child),
+.picks-table td:not(:last-child) {
+    border-right: 1px solid var(--color-border);
+}
+
+.picks-table tbody tr:last-child td {
+    border-bottom: none;
 }
 
 .picks-table th {
