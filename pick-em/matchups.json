@@ -1,13 +1,5 @@
 [
     {
-        "id": "401873140",
-        "away": "Houston Texans",
-        "home": "Philadelphia Eagles",
-        "spread": "-7",
-        "over_under": "36.5",
-        "commence_time": "2026-12-25T01:15Z"
-    },
-    {
         "id": "401873141",
         "away": "Green Bay Packers",
         "home": "Chicago Bears",
@@ -30,6 +22,14 @@
         "spread": "+3.5",
         "over_under": "40.5",
         "commence_time": "2026-12-26T01:15Z"
+    },
+    {
+        "id": "401873140",
+        "away": "Houston Texans",
+        "home": "Philadelphia Eagles",
+        "spread": "-7",
+        "over_under": "36.5",
+        "commence_time": "2026-12-25T01:15Z"
     },
     {
         "id": "401873145",
