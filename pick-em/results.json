@@ -1798,5 +1798,29 @@
             "Houston Texans": 17,
             "Philadelphia Eagles": 13
         }
+    },
+    "401873141": {
+        "away_team": "Green Bay Packers",
+        "home_team": "Chicago Bears",
+        "scores": {
+            "Green Bay Packers": 19,
+            "Chicago Bears": 21
+        }
+    },
+    "401873142": {
+        "away_team": "Buffalo Bills",
+        "home_team": "Denver Broncos",
+        "scores": {
+            "Buffalo Bills": 24,
+            "Denver Broncos": 20
+        }
+    },
+    "401873143": {
+        "away_team": "Los Angeles Rams",
+        "home_team": "Seattle Seahawks",
+        "scores": {
+            "Los Angeles Rams": 13,
+            "Seattle Seahawks": 20
+        }
     }
 }
