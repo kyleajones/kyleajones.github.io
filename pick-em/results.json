@@ -1822,5 +1822,21 @@
             "Los Angeles Rams": 13,
             "Seattle Seahawks": 20
         }
+    },
+    "401873145": {
+        "away_team": "Cincinnati Bengals",
+        "home_team": "Indianapolis Colts",
+        "scores": {
+            "Cincinnati Bengals": 41,
+            "Indianapolis Colts": 23
+        }
+    },
+    "401873147": {
+        "away_team": "Washington Commanders",
+        "home_team": "Minnesota Vikings",
+        "scores": {
+            "Washington Commanders": 17,
+            "Minnesota Vikings": 10
+        }
     }
 }
