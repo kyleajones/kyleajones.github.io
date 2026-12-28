@@ -1838,5 +1838,77 @@
             "Washington Commanders": 17,
             "Minnesota Vikings": 10
         }
+    },
+    "401873146": {
+        "away_team": "Tampa Bay Buccaneers",
+        "home_team": "Atlanta Falcons",
+        "scores": {
+            "Tampa Bay Buccaneers": 26,
+            "Atlanta Falcons": 9
+        }
+    },
+    "401873150": {
+        "away_team": "Los Angeles Chargers",
+        "home_team": "Miami Dolphins",
+        "scores": {
+            "Los Angeles Chargers": 22,
+            "Miami Dolphins": 20
+        }
+    },
+    "401873148": {
+        "away_team": "Arizona Cardinals",
+        "home_team": "New Orleans Saints",
+        "scores": {
+            "Arizona Cardinals": 16,
+            "New Orleans Saints": 41
+        }
+    },
+    "401873151": {
+        "away_team": "New England Patriots",
+        "home_team": "New York Jets",
+        "scores": {
+            "New England Patriots": 0,
+            "New York Jets": 34
+        }
+    },
+    "401873144": {
+        "away_team": "Carolina Panthers",
+        "home_team": "Pittsburgh Steelers",
+        "scores": {
+            "Carolina Panthers": 16,
+            "Pittsburgh Steelers": 6
+        }
+    },
+    "401873149": {
+        "away_team": "Cleveland Browns",
+        "home_team": "Baltimore Ravens",
+        "scores": {
+            "Cleveland Browns": 20,
+            "Baltimore Ravens": 23
+        }
+    },
+    "401873152": {
+        "away_team": "Tennessee Titans",
+        "home_team": "Las Vegas Raiders",
+        "scores": {
+            "Tennessee Titans": 10,
+            "Las Vegas Raiders": 16
+        }
+    },
+    "401873153": {
+        "away_team": "San Francisco 49ers",
+        "home_team": "Kansas City Chiefs",
+        "scores": {
+            "San Francisco 49ers": 9,
+            "Kansas City Chiefs": 20
+        }
+    },
+    "401873154": {
+        "away_team": "Jacksonville Jaguars",
+        "home_team": "Dallas Cowboys",
+        "scores": {
+            "Jacksonville Jaguars": 30,
+            "Dallas Cowboys": 24
+        }
     }
 }
