@@ -2,10 +2,10 @@ name: Pick 'Em Tests
 
 on:
   pull_request:
-    paths: ['pick-em/**']
+    paths: ['pick-em/**', '.github/workflows/**']
   push:
     branches: [main]
-    paths: ['pick-em/**']
+    paths: ['pick-em/**', '.github/workflows/**']
 
 permissions:
   contents: read
@@ -23,7 +23,12 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with: { python-version: '3.11' }
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+          cache-dependency-path: |
+            pick-em/requirements.txt
+            pick-em/tests/requirements.txt
       - run: pip install -r tests/requirements.txt
         working-directory: pick-em
       - run: pytest
@@ -38,6 +43,12 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: '22' }
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/firebase
+          key: firebase-emulators-${{ runner.os }}-${{ hashFiles('pick-em/tests/rules/package.json') }}
+          restore-keys: |
+            firebase-emulators-${{ runner.os }}-
       - run: npm install
         working-directory: pick-em/tests/rules
       - run: npx firebase emulators:exec --project=demo-pickem "node --test *.test.js"

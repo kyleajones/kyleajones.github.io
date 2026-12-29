@@ -1,7 +1,8 @@
 name: Refresh Weekly Picks Board
 
-# Runs every 15 minutes during NFL windows to keep the Results tab's pick
-# reveals fresh, without waiting on the once-daily update-scores.yml run.
+# Runs every 15 minutes during NFL windows (in-season only: Sep-Feb) to
+# keep the Results tab's pick reveals fresh, without waiting on the
+# once-daily update-scores.yml run.
 # Live scores themselves are no longer fetched here -- current-week.js
 # polls ESPN's scoreboard endpoint directly from the browser instead (see
 # docs/live-scoring-scheduling-plan.md, Option C), since this workflow's
@@ -9,7 +10,8 @@ name: Refresh Weekly Picks Board
 # a real "live" source. Cron times are UTC and deliberately generous
 # (covering both EDT and EST offsets, plus some slack) since an off-window
 # run is a harmless no-op -- there's simply nothing in progress yet.
-# Doesn't cover Saturday games (weeks 15-18) -- easy follow-up if needed.
+# Also covers Sunday International Series mornings (13-16 UTC) and
+# Dec/Jan Saturday games + spillover.
 #
 # Minutes are offset to :02/:17/:32/:47 rather than the :00/:15/:30/:45
 # marks `*/15` would otherwise hit -- those are the most oversubscribed
@@ -19,10 +21,12 @@ name: Refresh Weekly Picks Board
 # just avoids adding to the worst of the queueing.
 on:
   schedule:
-    - cron: '2-59/15 0-4 * * 5'   # Thursday Night Football (Fri 00:00-04:59 UTC)
-    - cron: '2-59/15 17-23 * * 0' # Sunday day/night games
-    - cron: '2-59/15 0-4 * * 1'   # Sunday night spillover (Mon 00:00-04:59 UTC)
-    - cron: '2-59/15 0-4 * * 2'   # Monday Night Football (Tue 00:00-04:59 UTC)
+    - cron: '2-59/15 0-4 * 1-2,9-12 5'   # Thursday Night Football (Fri 00:00-04:59 UTC)
+    - cron: '2-59/15 17-23 * 1,12 6'     # Saturday late-season / playoff games
+    - cron: '2-59/15 0-4 * 1,12 0'       # Saturday night spillover (Sun 00:00-04:59 UTC)
+    - cron: '2-59/15 13-23 * 1-2,9-12 0' # Sunday International, day & night games
+    - cron: '2-59/15 0-4 * 1-2,9-12 1'   # Sunday night spillover (Mon 00:00-04:59 UTC)
+    - cron: '2-59/15 0-4 * 1-2,9-12 2'   # Monday Night Football (Tue 00:00-04:59 UTC)
   workflow_dispatch: # Allows manual trigger from the Actions tab
 
 permissions:
@@ -46,6 +50,8 @@ jobs:
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.11'
+          cache: 'pip'
+          cache-dependency-path: pick-em/requirements.txt
 
       - name: Install Dependencies
         run: pip install -r pick-em/requirements.txt

@@ -2,10 +2,11 @@ name: Pick 'Em Weekly Emails
 
 on:
   schedule:
-    # Thursday 7:00 AM PST (UTC-8) / 15:00 UTC - pick reminder
-    - cron: '0 15 * * 4'
-    # Tuesday 8:00 AM PST (UTC-8) / 16:00 UTC - weekly standings
-    - cron: '0 16 * * 2'
+    # In-season only (Sep-Feb), offset from :00 to avoid scheduler congestion.
+    # Thursday 7:07 AM PST / 8:07 AM PDT (15:07 UTC) - pick reminder
+    - cron: '7 15 * 1-2,9-12 4'
+    # Tuesday 8:07 AM PST / 9:07 AM PDT (16:07 UTC) - weekly standings
+    - cron: '7 16 * 1-2,9-12 2'
   workflow_dispatch: # Allows manual trigger from the Actions tab
     inputs:
       test_recipient:
@@ -38,6 +39,8 @@ jobs:
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.11'
+          cache: 'pip'
+          cache-dependency-path: pick-em/requirements.txt
 
       - name: Install Dependencies
         run: pip install -r pick-em/requirements.txt
@@ -47,7 +50,7 @@ jobs:
       # week's standings email specifically, so a reminder for a game that
       # already happened would just be confusing.
       - name: Send Pick Reminder Email
-        if: github.event.schedule == '0 15 * * 4' || (github.event_name == 'workflow_dispatch' && !inputs.target_week_override)
+        if: github.event.schedule == '7 15 * 1-2,9-12 4' || (github.event_name == 'workflow_dispatch' && !inputs.target_week_override)
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
@@ -56,7 +59,7 @@ jobs:
         run: python send_reminder_email.py
 
       - name: Send Standings Email
-        if: github.event.schedule == '0 16 * * 2' || github.event_name == 'workflow_dispatch'
+        if: github.event.schedule == '7 16 * 1-2,9-12 2' || github.event_name == 'workflow_dispatch'
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}

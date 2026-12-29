@@ -2,11 +2,11 @@ name: Fetch NFL Scores and Update Leaderboard
 
 on:
   schedule:
-    # 7 minutes after the matchups workflow, to preserve today's relative
+    # 8 minutes after the matchups workflow, to preserve today's relative
     # ordering in case a dependency between them ever reappears. Not on
     # the hour or half-hour, since GitHub Actions deprioritizes schedules
     # that land on those popular marks under load.
-    - cron: '30 7 * * *'
+    - cron: '31 7 * * *'
   workflow_dispatch: # Allows manual trigger from the Actions tab
 
 concurrency:
@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  update-json:
+  update-scores:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -27,6 +27,8 @@ jobs:
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.11'
+          cache: 'pip'
+          cache-dependency-path: pick-em/requirements.txt
 
       - name: Install Dependencies
         run: pip install -r pick-em/requirements.txt
