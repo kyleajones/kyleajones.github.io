@@ -1910,5 +1910,13 @@
             "Jacksonville Jaguars": 30,
             "Dallas Cowboys": 24
         }
+    },
+    "401873155": {
+        "away_team": "New York Giants",
+        "home_team": "Detroit Lions",
+        "scores": {
+            "New York Giants": 10,
+            "Detroit Lions": 17
+        }
     }
 }
