@@ -35,6 +35,7 @@ concurrency:
 jobs:
   update-live:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Checkout Repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -47,7 +48,7 @@ jobs:
           python-version: '3.11'
 
       - name: Install Dependencies
-        run: pip install requests firebase-admin
+        run: pip install -r pick-em/requirements.txt
 
       - name: Refresh Weekly Picks Board
         env:

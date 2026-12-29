@@ -20,9 +20,14 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: pick-em-emails
+  cancel-in-progress: false
+
 jobs:
   send-emails:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Checkout Repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -35,18 +40,18 @@ jobs:
           python-version: '3.11'
 
       - name: Install Dependencies
-        run: pip install firebase-admin requests
+        run: pip install -r pick-em/requirements.txt
 
       # workflow_dispatch runs both steps below (useful for testing), unless
       # target_week_override is set -- that input is for backfilling a past
       # week's standings email specifically, so a reminder for a game that
       # already happened would just be confusing.
       - name: Send Pick Reminder Email
-        if: github.event.schedule == '0 15 * * 4' || (github.event_name == 'workflow_dispatch' && github.event.inputs.target_week_override == '')
+        if: github.event.schedule == '0 15 * * 4' || (github.event_name == 'workflow_dispatch' && !inputs.target_week_override)
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-          TEST_RECIPIENT_EMAIL: ${{ github.event.inputs.test_recipient }}
+          TEST_RECIPIENT_EMAIL: ${{ inputs.test_recipient }}
         working-directory: ./pick-em
         run: python send_reminder_email.py
 
@@ -55,7 +60,7 @@ jobs:
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-          TEST_RECIPIENT_EMAIL: ${{ github.event.inputs.test_recipient }}
-          TARGET_WEEK_OVERRIDE: ${{ github.event.inputs.target_week_override }}
+          TEST_RECIPIENT_EMAIL: ${{ inputs.test_recipient }}
+          TARGET_WEEK_OVERRIDE: ${{ inputs.target_week_override }}
         working-directory: ./pick-em
         run: python send_standings_email.py

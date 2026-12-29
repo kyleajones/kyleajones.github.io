@@ -7,6 +7,7 @@ import firebase_admin
 from firebase_admin import auth as firebase_auth, credentials, firestore
 
 RESEND_URL = "https://api.resend.com/emails"
+RESEND_TIMEOUT_SECONDS = 15
 # Combined to+cc+bcc recipients per Resend API call. Confirm this against
 # Resend's current docs if the league roster ever grows near it.
 RESEND_RECIPIENT_LIMIT = 50
@@ -241,6 +242,7 @@ def send_resend_email(subject, html_body, bcc_list):
         response = requests.post(
             RESEND_URL,
             headers=headers,
+            timeout=RESEND_TIMEOUT_SECONDS,
             json={
                 'from': "3woks Pick 'Em <picks@pickem.3woks.com>",
                 'to': ['picks@pickem.3woks.com'],

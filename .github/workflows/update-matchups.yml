@@ -10,12 +10,13 @@ on:
   workflow_dispatch: # Allows manual trigger from the Actions tab
 
 concurrency:
-  group: update-matchups
+  group: pickem-git-data
   cancel-in-progress: false
 
 jobs:
   update-json:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       contents: write # Needed to push commits
     steps:
@@ -28,7 +29,7 @@ jobs:
           python-version: '3.11'
 
       - name: Install Dependencies
-        run: pip install requests firebase-admin
+        run: pip install -r pick-em/requirements.txt
 
       - name: Run Fetcher Script
         env:
@@ -41,4 +42,4 @@ jobs:
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add pick-em/matchups.json pick-em/current_week.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update weekly NFL matchups and spreads" && git pull --rebase origin main && git push)
+          git diff --staged --quiet || (git commit -m "Update weekly NFL matchups and spreads" && git pull --rebase origin main && git push)
