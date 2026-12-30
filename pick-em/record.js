@@ -43,7 +43,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         );
         let lbHtml = `
             <div class="leaderboard">
-                <h2>Season Leaderboard</h2>
                 <div class="leaderboard-header-row">
                     <span>Rank</span>
                     <span>Player</span>

@@ -712,12 +712,6 @@ button {
     margin-bottom: 30px;
 }
 
-.leaderboard h2 {
-    margin-top: 0;
-    text-align: center;
-    color: var(--color-text-main);
-}
-
 .leaderboard-header-row {
     display: grid;
     grid-template-columns: 48px 1fr 80px 110px;
