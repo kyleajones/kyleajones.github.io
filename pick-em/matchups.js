@@ -49,6 +49,45 @@ function getTeamColor(teamName) {
     return teamColorMap[teamName] || '';
 }
 
+const TEAM_ABBR = {
+    'Arizona Cardinals': 'ARI',
+    'Atlanta Falcons': 'ATL',
+    'Baltimore Ravens': 'BAL',
+    'Buffalo Bills': 'BUF',
+    'Carolina Panthers': 'CAR',
+    'Chicago Bears': 'CHI',
+    'Cincinnati Bengals': 'CIN',
+    'Cleveland Browns': 'CLE',
+    'Dallas Cowboys': 'DAL',
+    'Denver Broncos': 'DEN',
+    'Detroit Lions': 'DET',
+    'Green Bay Packers': 'GB',
+    'Houston Texans': 'HOU',
+    'Indianapolis Colts': 'IND',
+    'Jacksonville Jaguars': 'JAX',
+    'Kansas City Chiefs': 'KC',
+    'Las Vegas Raiders': 'LV',
+    'Los Angeles Chargers': 'LAC',
+    'Los Angeles Rams': 'LAR',
+    'Miami Dolphins': 'MIA',
+    'Minnesota Vikings': 'MIN',
+    'New England Patriots': 'NE',
+    'New Orleans Saints': 'NO',
+    'New York Giants': 'NYG',
+    'New York Jets': 'NYJ',
+    'Philadelphia Eagles': 'PHI',
+    'Pittsburgh Steelers': 'PIT',
+    'San Francisco 49ers': 'SF',
+    'Seattle Seahawks': 'SEA',
+    'Tampa Bay Buccaneers': 'TB',
+    'Tennessee Titans': 'TEN',
+    'Washington Commanders': 'WSH',
+};
+
+function teamAbbr(fullName) {
+    return TEAM_ABBR[fullName] || fullName.split(' ').pop().slice(0, 3).toUpperCase();
+}
+
 // Pick tracking
 const MAX_PICKS = 7;
 let currentPicks = new Set();
@@ -69,14 +108,22 @@ function updatePickCount() {
 
 function updateLockIndicator() {
     const indicator = document.getElementById('pick-lock-indicator');
+    const dockIcon = document.getElementById('lock-dock-icon');
     const lockSelect = document.getElementById('lock-select');
-    if (!indicator) return;
-
     const hasLock = Boolean(lockSelect && lockSelect.value);
-    indicator.classList.toggle('is-active', hasLock);
-    const label = hasLock ? 'Lock of the Week selected' : 'No lock selected';
-    indicator.setAttribute('aria-label', label);
-    indicator.setAttribute('title', label);
+
+    if (indicator) {
+        indicator.classList.toggle('is-active', hasLock);
+        const label = hasLock ? 'Lock of the Week selected' : 'No lock selected';
+        indicator.setAttribute('aria-label', label);
+        indicator.setAttribute('title', label);
+    }
+    if (dockIcon) {
+        dockIcon.classList.toggle('is-active', hasLock);
+    }
+    if (lockSelect) {
+        lockSelect.classList.toggle('has-lock', hasLock);
+    }
 }
 
 // Once the cap is reached, disable any not-yet-selected, not-already-locked
@@ -118,7 +165,7 @@ function rebuildLockOptions() {
 
     const previousValue = lockSelect.value;
 
-    lockSelect.innerHTML = '<option value="">No Lock</option>';
+    lockSelect.innerHTML = '<option value="">No Lock (+2 bonus)</option>';
 
     currentPicks.forEach(pickId => {
         const input = document.querySelector(`input[name="${pickId}"]:checked`);
@@ -151,7 +198,7 @@ document.addEventListener('picks:reset', () => {
 
     const lockSelect = document.getElementById('lock-select');
     if (lockSelect) {
-        lockSelect.innerHTML = '<option value="">No Lock</option>';
+        lockSelect.innerHTML = '<option value="">No Lock (+2 bonus)</option>';
         lockSelect.value = '';
         lockSelect.disabled = false;
     }
@@ -293,7 +340,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 const homeColorStyle = homeColor ? ` style="--team-color: ${homeColor};"` : '';
 
                 const isLocked = gameDate <= new Date();
-                const lockOverlay = isLocked ? `<div class="locked-banner">🔒 GAME LOCKED</div>` : '';
+                const shortTime = gameDate.toLocaleString('en-US', {
+                    weekday: 'short', hour: 'numeric', minute: '2-digit'
+                });
+                const statusBadge = isLocked
+                    ? `<span class="pick-card-status is-locked">🔒 LOCKED</span>`
+                    : `<span class="pick-card-status">${shortTime}</span>`;
+
+                const awayAbbr = teamAbbr(game.away);
+                const homeAbbr = teamAbbr(game.home);
 
                 // An unpriced line ("N/A", written by
                 // espn_api._format_spread()/_format_over_under() when ESPN
@@ -321,48 +376,45 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (isLocked) wrapperDiv.classList.add('locked');
 
                 wrapperDiv.innerHTML = `
-                    ${lockOverlay}
-                    <div class="game-container">
-                        <!-- Spread Picks -->
-                        <div class="picks-section">
-                            <div class="matchup">
-                                <label class="team-option">
-                                    <input type="radio" name="spread_${game.id}" value="${game.away}|${awaySpread}" ${spreadLockAttr}>
-                                    <div class="team-with-logo"${awayColorStyle}>
-                                        ${awayLogo ? `<div class="team-logo-badge"><img src="${awayLogo}" alt="${game.away}" class="team-logo" onerror="this.parentElement.style.display='none'"></div>` : ''}
-                                        <span class="team-label">${game.away}</span>
-                                        <span class="spread-badge">${awaySpread}</span>
-                                    </div>
-                                </label>
-
-                                <div class="home-marker">
-                                    <span>@</span>
-                                </div>
-
-                                <label class="team-option">
-                                    <input type="radio" name="spread_${game.id}" value="${game.home}|${homeSpread}" ${spreadLockAttr}>
-                                    <div class="team-with-logo"${homeColorStyle}>
-                                        ${homeLogo ? `<div class="team-logo-badge"><img src="${homeLogo}" alt="${game.home}" class="team-logo" onerror="this.parentElement.style.display='none'"></div>` : ''}
-                                        <span class="team-label">${game.home}</span>
-                                        <span class="spread-badge">${homeSpread}</span>
-                                    </div>
-                                </label>
-                            </div>
+                    <div class="pick-card-header">
+                        <div class="pick-card-matchup">
+                            ${awayLogo ? `<img src="${awayLogo}" alt="" class="pick-header-logo" loading="lazy" onerror="this.style.display='none'">` : ''}
+                            <span class="pick-header-team">${game.away}</span>
+                            <span class="pick-header-at">@</span>
+                            ${homeLogo ? `<img src="${homeLogo}" alt="" class="pick-header-logo" loading="lazy" onerror="this.style.display='none'">` : ''}
+                            <span class="pick-header-team">${game.home}</span>
                         </div>
-
-                        <!-- Over/Under Picks -->
-                        <div class="picks-section">
-                            <div class="ou-picks">
-                                <label class="ou-option ou-over">
-                                    <input type="radio" name="ou_${game.id}" value="Over|${game.over_under}" ${ouLockAttr}>
-                                    <span class="ou-label">Over <br><span class="ou-total">${game.over_under}</span></span>
-                                </label>
-                                <label class="ou-option ou-under">
-                                    <input type="radio" name="ou_${game.id}" value="Under|${game.over_under}" ${ouLockAttr}>
-                                    <span class="ou-label">Under <br><span class="ou-total">${game.over_under}</span></span>
-                                </label>
-                            </div>
-                        </div>
+                        ${statusBadge}
+                    </div>
+                    <div class="pick-seg-grid">
+                        <label class="pick-seg-option">
+                            <input type="radio" name="spread_${game.id}" value="${game.away}|${awaySpread}" ${spreadLockAttr}>
+                            <span class="pick-seg-btn"${awayColorStyle}>
+                                <span class="pick-seg-label">${awayAbbr}</span>
+                                <span class="pick-seg-line">${awaySpread}</span>
+                            </span>
+                        </label>
+                        <label class="pick-seg-option">
+                            <input type="radio" name="spread_${game.id}" value="${game.home}|${homeSpread}" ${spreadLockAttr}>
+                            <span class="pick-seg-btn"${homeColorStyle}>
+                                <span class="pick-seg-label">${homeAbbr}</span>
+                                <span class="pick-seg-line">${homeSpread}</span>
+                            </span>
+                        </label>
+                        <label class="pick-seg-option ou-over">
+                            <input type="radio" name="ou_${game.id}" value="Over|${game.over_under}" ${ouLockAttr}>
+                            <span class="pick-seg-btn">
+                                <span class="pick-seg-label">OVER</span>
+                                <span class="pick-seg-line">${game.over_under}</span>
+                            </span>
+                        </label>
+                        <label class="pick-seg-option ou-under">
+                            <input type="radio" name="ou_${game.id}" value="Under|${game.over_under}" ${ouLockAttr}>
+                            <span class="pick-seg-btn">
+                                <span class="pick-seg-label">UNDER</span>
+                                <span class="pick-seg-line">${game.over_under}</span>
+                            </span>
+                        </label>
                     </div>
                 `;
                 container.appendChild(wrapperDiv);
