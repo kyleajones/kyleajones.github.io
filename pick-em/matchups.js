@@ -154,6 +154,18 @@ function trackPick(event) {
     rebuildLockOptions();
 }
 
+// Formats a human-readable label for #lock-select options. Spread picks
+// already name the team; O/U picks need the matchup appended so two totals
+// in the same week are distinguishable (e.g. "Over 48.5 (BUF @ KC)").
+function formatLockOptionLabel(input) {
+    const [selection, line] = input.value.split('|');
+    if (input.name.startsWith('ou_')) {
+        const matchup = input.closest('.game-card')?.dataset.matchup;
+        if (matchup) return `${selection} ${line} (${matchup})`;
+    }
+    return `${selection} (${line})`;
+}
+
 // Rebuilds the Lock-of-the-Week <select> from whatever picks are currently
 // checked. Games that have already started are excluded — a player
 // shouldn't be able to newly designate an already-started game as their
@@ -172,10 +184,9 @@ function rebuildLockOptions() {
         if (!input) return;
         if (input.closest('.game-card.locked')) return;
 
-        const [selection, line] = input.value.split('|');
         const option = document.createElement('option');
         option.value = pickId;
-        option.textContent = `${selection} (${line})`;
+        option.textContent = formatLockOptionLabel(input);
         lockSelect.appendChild(option);
     });
 
@@ -234,10 +245,9 @@ document.addEventListener('picks:prefill', (event) => {
         if (isFrozen) {
             const alreadyOption = Array.from(lockSelect.options).some(opt => opt.value === lockedPick);
             if (!alreadyOption && checkedInput) {
-                const [selection, line] = checkedInput.value.split('|');
                 const option = document.createElement('option');
                 option.value = lockedPick;
-                option.textContent = `${selection} (${line})`;
+                option.textContent = formatLockOptionLabel(checkedInput);
                 lockSelect.appendChild(option);
             }
             lockSelect.value = lockedPick;
@@ -373,6 +383,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 const wrapperDiv = document.createElement('div');
                 wrapperDiv.className = 'game-card';
+                wrapperDiv.dataset.matchup = `${awayAbbr} @ ${homeAbbr}`;
                 if (isLocked) wrapperDiv.classList.add('locked');
 
                 wrapperDiv.innerHTML = `
