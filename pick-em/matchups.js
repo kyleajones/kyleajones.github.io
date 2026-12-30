@@ -350,12 +350,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 const homeColorStyle = homeColor ? ` style="--team-color: ${homeColor};"` : '';
 
                 const isLocked = gameDate <= new Date();
-                const shortTime = gameDate.toLocaleString('en-US', {
-                    weekday: 'short', hour: 'numeric', minute: '2-digit'
-                });
                 const statusBadge = isLocked
                     ? `<span class="pick-card-status is-locked">🔒 LOCKED</span>`
-                    : `<span class="pick-card-status">${shortTime}</span>`;
+                    : '';
 
                 const awayAbbr = teamAbbr(game.away);
                 const homeAbbr = teamAbbr(game.home);
