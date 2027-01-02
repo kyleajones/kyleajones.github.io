@@ -1,13 +1,5 @@
 [
     {
-        "id": "401873156",
-        "away": "Baltimore Ravens",
-        "home": "Cincinnati Bengals",
-        "spread": "+10.5",
-        "over_under": "51.5",
-        "commence_time": "2027-01-01T01:15Z"
-    },
-    {
         "id": "401873160",
         "away": "Washington Commanders",
         "home": "Jacksonville Jaguars",
@@ -22,6 +14,14 @@
         "spread": "-7.5",
         "over_under": "43.5",
         "commence_time": "2027-01-03T01:00Z"
+    },
+    {
+        "id": "401873156",
+        "away": "Baltimore Ravens",
+        "home": "Cincinnati Bengals",
+        "spread": "+10.5",
+        "over_under": "51.5",
+        "commence_time": "2027-01-01T01:15Z"
     },
     {
         "id": "401873164",
